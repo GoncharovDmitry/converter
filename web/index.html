@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenAPI 3.1 Constructor MVP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>OpenAPI 3.1 Constructor (MVP)</h1>
+  </header>
+  <main class="layout">
+    <section class="panel" id="projectsPanel">
+      <h2>Projects</h2>
+      <div class="row">
+        <input id="newProjectName" placeholder="New project name" />
+        <button id="createProjectBtn">Create</button>
+      </div>
+      <ul id="projectsList"></ul>
+    </section>
+
+    <section class="panel" id="editorPanel">
+      <h2>Editor</h2>
+      <div id="emptyState">Select a project</div>
+      <div id="editor" class="hidden">
+        <div class="group">
+          <label>Title <input id="apiTitle" /></label>
+          <label>Version <input id="apiVersion" /></label>
+        </div>
+
+        <h3>Components / Schemas</h3>
+        <div class="row">
+          <input id="schemaName" placeholder="Schema name" />
+          <button id="addSchemaBtn">Add schema</button>
+        </div>
+        <ul id="schemasList"></ul>
+
+        <h3>Paths</h3>
+        <div class="row">
+          <input id="pathValue" placeholder="/users/{userId}" />
+          <select id="pathMethod">
+            <option>get</option><option>post</option><option>put</option><option>delete</option><option>patch</option>
+          </select>
+          <button id="addPathBtn">Add operation</button>
+        </div>
+        <ul id="pathsList"></ul>
+      </div>
+    </section>
+
+    <section class="panel" id="previewPanel">
+      <h2>OpenAPI JSON</h2>
+      <div class="row">
+        <button id="exportBtn">Export JSON</button>
+        <label class="fileInput">Import JSON <input id="importInput" type="file" accept="application/json" /></label>
+      </div>
+      <pre id="jsonPreview"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
