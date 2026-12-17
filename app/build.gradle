@@ -1,11 +1,19 @@
 apply plugin: 'com.android.application'
 
+def localProperties = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.isFile()) {
+    localFile.withInputStream { localProperties.load(it) }
+}
+def currencyApiKey = localProperties.getProperty('CURRENCY_API_KEY', '').trim()
+
 android {
     compileSdkVersion 28
     defaultConfig {
         applicationId "com.example.converter"
         minSdkVersion 22
         targetSdkVersion 28
+        buildConfigField 'String', 'CURRENCY_API_KEY', groovy.json.JsonOutput.toJson(currencyApiKey)
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

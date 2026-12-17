@@ -1,5 +1,6 @@
 package com.example.converter;
 
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -24,7 +25,6 @@ import org.json.JSONObject;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
-    private final String APIKEY = "&apiKey=41e09a373344db4152c6";
     Spinner spinnerFrom;
     Spinner spinnerTo;
     EditText number;
@@ -52,8 +52,6 @@ public class MainActivity extends AppCompatActivity {
         cache = new DiskBasedCache(getCacheDir(), 1024 * 1024); // 1MB cap
         network = new BasicNetwork(new HurlStack());
         queue = new RequestQueue(cache, network);
-
-
     }
 
     public void onClick(View view) {
@@ -62,12 +60,14 @@ public class MainActivity extends AppCompatActivity {
                     Toast.LENGTH_LONG).show();
             return;
         }
+        if (BuildConfig.CURRENCY_API_KEY.isEmpty()) {
+            textView.setText("Для конвертации укажите CURRENCY_API_KEY в local.properties и пересоберите приложение.");
+            return;
+        }
         url = "https://free.currencyconverterapi.com/api/v6/convert?q="
                 + spinnerFrom.getSelectedItem().toString() + "_"
                 + spinnerTo.getSelectedItem().toString() + "&compact=ultra"
-                + APIKEY;
-
-//        Log.d("tt" ,"ss  " +url);
+                + "&apiKey=" + Uri.encode(BuildConfig.CURRENCY_API_KEY);
 
         valueToConvert = Float.parseFloat(number.getText().toString());
 
@@ -90,12 +90,11 @@ public class MainActivity extends AppCompatActivity {
 
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        textView.setText("Error " + error);
+                        textView.setText("Не удалось получить курс валют.");
 
                     }
                 });
+        jsonObjectRequest.setShouldCache(false);
         queue.add(jsonObjectRequest);
-
-
     }
 }
